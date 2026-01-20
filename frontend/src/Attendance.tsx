@@ -49,11 +49,7 @@ const Attendance: React.FC = () => {
   const isProcessingRef = useRef<boolean>(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Device ID
-  const [deviceId] = useLocalStorage(
-    "device-id",
-    `device-${Math.random().toString(36).substr(2, 9)}`
-  );
+  
 
   
   const nfcBufferRef = useRef<string>("");
@@ -261,7 +257,7 @@ const Attendance: React.FC = () => {
     a.download = `${eventName.replace(
       /[^a-z0-9]/gi,
       "_"
-    )}_attendance_${deviceId}.csv`;
+    )}_attendance.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -271,9 +267,7 @@ const Attendance: React.FC = () => {
       <h1 className="mx-auto text-center text-3xl text-light-green font-bold mt-4">
         {eventName}
       </h1>
-      <p className="text-center text-xs text-gray-500 mb-2">
-        Device: {deviceId}
-      </p>
+      
 
       <div className="text-center mb-4 text-slate-50 font-bold">
         <h1>
