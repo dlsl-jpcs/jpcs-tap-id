@@ -3,7 +3,8 @@ import { useLocalStorage } from "./useLocalStorage";
 import EventModal from "./EventModal";
 import ImportModal from "./ImportModal";
 
-const API_BASE_URL = "https://jpcs-attendance-server.onrender.com/api";
+// Same-origin /api on Vercel; override locally via frontend/.env.local
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api";
 
 interface Student {
   id: string;

@@ -61,8 +61,13 @@ app.use("*", (req, res) => {
   res.status(404).json({ error: "Endpoint not found" });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-  console.log(`POST /api/student-info → fetch student data`);
-});
+// Start server only when run directly (node server.js).
+// On Vercel the app is imported by api/index.js and served as a function.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`POST /api/student-info → fetch student data`);
+  });
+}
+
+module.exports = app;

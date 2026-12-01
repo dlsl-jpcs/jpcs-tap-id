@@ -2,7 +2,7 @@
   "name": "dlsl-student-api",
   "version": "1.0.0",
   "engines": {
-  "node": "18.x"
+  "node": "22.x"
 },
   "private": true,
   "description": "API to fetch DLSL student email from portal and derive a username for a web-game",
@@ -27,9 +27,11 @@
     "dotenv": "^16.6.1",
     "express": "^4.21.2",
     "mongoose": "^8.18.2",
-    "nfc-pcsc": "^0.8.1",
     "node-fetch": "^3.3.2",
     "tailwindcss": "^4.1.14",
     "xlsx": "^0.18.5"
+  },
+  "optionalDependencies": {
+    "nfc-pcsc": "^0.8.1"
   }
 }
