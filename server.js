@@ -44,10 +44,7 @@ app.post("/api/student-info", async (req, res) => {
     });
   } catch (err) {
     console.error("Student info fetch failed:", err.message);
-    res.status(500).json({
-      error: "Failed to fetch student data",
-      detail: err.code || err.message,
-    });
+    res.status(500).json({ error: "Failed to fetch student data" });
   }
 });
 
