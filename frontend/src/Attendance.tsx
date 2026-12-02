@@ -30,6 +30,7 @@ interface ApiStudentInfo {
 const Attendance: React.FC = () => {
   // Tunnel URL of the on-campus server (the portal is only reachable from the DLSL network).
   const [serverUrl, setServerUrl] = useLocalStorage<string>("serverUrl", "");
+  const [showServerUrl, setShowServerUrl] = useState<boolean>(false);
   const apiBase = serverUrl.trim()
     ? `${serverUrl.trim().replace(/\/+$/, "")}/api`
     : API_BASE_URL;
@@ -281,14 +282,77 @@ const Attendance: React.FC = () => {
         </h1>
       </div>
 
-      <div className="mx-auto mb-3 w-[90%] max-w-6xl">
-        <input
-          type="url"
-          value={serverUrl}
-          onChange={(e) => setServerUrl(e.target.value)}
-          placeholder="Server URL (tunnel), e.g. https://xxxx.trycloudflare.com"
-          className="w-full rounded-md border border-green-400/30 bg-[#0f0f0f] px-3 py-1.5 text-xs text-slate-300 placeholder:text-slate-600 focus:border-green-400 focus:outline-none"
-        />
+      <div className="mx-auto mb-3 w-[90%] max-w-6xl space-y-2">
+        <div className="relative">
+          <input
+            type={showServerUrl ? "text" : "password"}
+            value={serverUrl}
+            onChange={(e) => setServerUrl(e.target.value)}
+            placeholder="Server URL (tunnel)"
+            autoComplete="off"
+            spellCheck={false}
+            className="w-full rounded-md border border-green-400/30 bg-[#0f0f0f] py-1.5 pl-3 pr-10 text-xs text-slate-300 placeholder:text-slate-600 focus:border-green-400 focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={() => setShowServerUrl((v) => !v)}
+            aria-label={showServerUrl ? "Hide server URL" : "Show server URL"}
+            className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400 hover:text-green-400"
+          >
+            {showServerUrl ? (
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+            ) : (
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            )}
+          </button>
+        </div>
+
+        <details className="group rounded-md border border-green-400/30 bg-[#0f0f0f] text-xs text-slate-300">
+          <summary className="cursor-pointer select-none px-3 py-1.5 text-green-400 marker:text-green-400">
+            Tutorial: connect to the DLSL portal
+          </summary>
+          <div className="space-y-2 border-t border-green-400/20 px-3 py-2 leading-relaxed">
+            <p className="text-slate-400">
+              The portal only works inside the DLSL network, so one laptop on
+              DLSL wifi runs the server and shares it through a tunnel.
+            </p>
+            <ol className="list-decimal space-y-1.5 pl-5">
+              <li>
+                On the laptop, open a terminal in the project folder and run{" "}
+                <code className="rounded bg-black px-1 py-0.5 text-green-300">node server.js</code>
+              </li>
+              <li>
+                Open a second terminal and run{" "}
+                <code className="rounded bg-black px-1 py-0.5 text-green-300">
+                  cloudflared tunnel --url http://localhost:10000
+                </code>
+              </li>
+              <li>
+                Copy the{" "}
+                <code className="rounded bg-black px-1 py-0.5 text-green-300">
+                  https://….trycloudflare.com
+                </code>{" "}
+                link it prints.
+              </li>
+              <li>
+                Paste it in the Server URL box above (no <code>/api</code> at
+                the end). Use the eye icon to check it.
+              </li>
+              <li>Tap a card to test. The student's name should appear.</li>
+            </ol>
+            <p className="text-slate-400">
+              The link changes every time the tunnel restarts, so paste the new
+              one on each device. Keep both terminals open during the event.
+              Leave the box empty to use the built-in server.
+            </p>
+          </div>
+        </details>
       </div>
 
       <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 w-[90%] max-w-6xl mx-auto z-10 py-2">
