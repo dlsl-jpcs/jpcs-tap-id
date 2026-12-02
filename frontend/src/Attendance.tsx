@@ -28,6 +28,11 @@ interface ApiStudentInfo {
 }
 
 const Attendance: React.FC = () => {
+  // Tunnel URL of the on-campus server (the portal is only reachable from the DLSL network).
+  const [serverUrl, setServerUrl] = useLocalStorage<string>("serverUrl", "");
+  const apiBase = serverUrl.trim()
+    ? `${serverUrl.trim().replace(/\/+$/, "")}/api`
+    : API_BASE_URL;
   const [studentId, setStudentId] = useState<string>("");
   const [tappedStudents, setTappedStudents] = useLocalStorage<Student[]>(
     "attendance-list",
@@ -118,7 +123,7 @@ const Attendance: React.FC = () => {
     setError("");
 
     try {
-      const res = await fetch(`${API_BASE_URL}/student-info`, {
+      const res = await fetch(`${apiBase}/student-info`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ studentId: id }),
@@ -274,6 +279,16 @@ const Attendance: React.FC = () => {
         <h1>
           <span className="text-green-400">JPCS</span> Attendance
         </h1>
+      </div>
+
+      <div className="mx-auto mb-3 w-[90%] max-w-6xl">
+        <input
+          type="url"
+          value={serverUrl}
+          onChange={(e) => setServerUrl(e.target.value)}
+          placeholder="Server URL (tunnel), e.g. https://xxxx.trycloudflare.com"
+          className="w-full rounded-md border border-green-400/30 bg-[#0f0f0f] px-3 py-1.5 text-xs text-slate-300 placeholder:text-slate-600 focus:border-green-400 focus:outline-none"
+        />
       </div>
 
       <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 w-[90%] max-w-6xl mx-auto z-10 py-2">
